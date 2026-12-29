@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BharatVoice — Judge Mode: try it yourself</title>
+<meta name="description" content="Try BharatVoice Queue: voice-first multilingual clinic queue. Demo only.">
+<style>
+:root{--bg:#faf6ef;--paper:#fffdf8;--ink:#1d2621;--mut:#55635a;--line:#e4dac8;
+--teal:#0b5d4e;--teal-d:#084a3e;--sage:#e7efe4;--amber:#b45309;--amber-bg:#fdf0dd;
+--bad:#b4232e;--bad-bg:#fdeceb;--radius:20px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 17px/1.55 -apple-system,"Segoe UI",system-ui,sans-serif;
+ background:radial-gradient(900px 420px at 85% -80px,#f3e5cd 0,transparent 60%),
+ radial-gradient(700px 380px at -120px 240px,#e2ecdd 0,transparent 55%),var(--bg)}
+.wrap{max-width:1080px;margin:auto;padding:34px 22px 56px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
+.mark{width:42px;height:42px;border-radius:13px;background:var(--teal);display:flex;
+ align-items:center;justify-content:center;gap:3px;flex:none}
+.mark i{width:4px;border-radius:2px;background:#fff}
+.mark i:nth-child(1){height:12px}.mark i:nth-child(2){height:22px;background:#f5b15c}
+.mark i:nth-child(3){height:16px}.mark i:nth-child(4){height:9px}
+.brand small{display:block;font-weight:600;color:var(--mut);letter-spacing:.14em;
+ text-transform:uppercase;font-size:11px}
+h1{font:700 clamp(38px,6vw,62px)/1.04 Georgia,"Iowan Old Style",Charter,serif;
+ letter-spacing:-.015em;margin:26px 0 10px;max-width:15ch}
+h1 em{font-style:italic;color:var(--teal)}
+.lede{color:var(--mut);max-width:62ch;margin:0 0 18px}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--paper);
+ border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;margin:0 8px 8px 0}
+.badge b{color:var(--teal)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+ padding:26px;margin:18px 0;box-shadow:0 1px 2px rgba(60,45,20,.05),0 14px 34px -22px rgba(60,45,20,.35)}
+.step{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+.step n{font:italic 700 22px Georgia,serif;color:var(--amber)}
+h2{font:700 25px/1.2 Georgia,Charter,serif;margin:0}
+.mut{color:var(--mut)}
+#scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+button{font:inherit;font-weight:750;cursor:pointer;border-radius:14px;border:1px solid transparent;
+ padding:14px 20px;background:var(--teal);color:#fff;transition:transform .15s,background .15s}
+button:hover:not(:disabled){background:var(--teal-d);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:var(--sage);color:var(--teal-d);border-color:#cfe0cb}
+button.ghost:hover:not(:disabled){background:#dbe8d6}
+#scenarios button{background:#fff;border-color:var(--line);color:var(--ink);
+ text-align:left;padding:18px;line-height:1.35;box-shadow:0 1px 2px rgba(60,45,20,.06)}
+#scenarios button:hover{background:var(--amber-bg);border-color:#e8c491}
+button.mic{border-radius:999px;padding:16px 28px;font-size:19px}
+.banner{border:1.5px solid var(--amber);background:var(--amber-bg);border-radius:14px;
+ padding:14px 16px;font-weight:650}
+#result:not(:empty){background:var(--sage);border-radius:14px;padding:6px 18px;margin-top:14px}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px;align-items:start}
+#queueList{position:relative;min-height:340px;margin-top:14px}
+.qrow{position:absolute;left:0;right:0;height:38px;display:flex;justify-content:space-between;
+ align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;
+ padding:0 16px 0 6px;font-size:15px;color:var(--mut);
+ transition:top 1.4s cubic-bezier(.22,1,.36,1),background .4s,border-color .4s}
+.qmain{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap;overflow:hidden}
+.ava{font-style:normal;font-weight:800;font-size:13px;width:28px;height:28px;flex:none;
+ border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#33413a}
+.c0{background:#e7efe4}.c1{background:#fdf0dd}.c2{background:#e8e6f5}.c3{background:#fdeceb}
+.qtag{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;flex:none}
+.qrow.hero{background:var(--bad-bg);border-color:#f0b6ba;color:var(--ink);font-weight:650;
+ box-shadow:0 8px 20px -12px rgba(180,35,46,.55)}
+.qrow.hero .ava{background:var(--bad);color:#fff}
+.qrow.hero .qtag{color:var(--bad)}
+.qrow.moved{background:var(--sage);border-color:#a9c8a4;color:var(--ink)}
+.qrow.moved .ava{background:var(--teal);color:#fff}
+.qrow.moved .qtag{color:var(--teal)}
+.rail{border-left:1px solid var(--line);padding-left:26px}
+.moment{font:700 clamp(52px,7vw,76px)/1 Georgia,serif;letter-spacing:-.02em;margin:6px 0 2px}
+.moment .from{color:#b9a888;text-decoration:line-through;text-decoration-thickness:3px}
+.moment .arrow{color:var(--amber);font-size:.55em;vertical-align:.35em;padding:0 .08em}
+.moment .to{color:var(--teal)}
+.rail p{margin:6px 0}
+#saved{font:700 44px Georgia,serif;color:var(--amber)}
+.sim{display:inline-block;background:var(--amber-bg);color:var(--amber);font-weight:800;
+ font-size:12px;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.slip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.slip div{background:#fff;border:1.5px dashed #a9c8a4;border-radius:14px;padding:16px}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+ background:#fff;color:var(--ink);font:inherit;margin:8px 0 14px}
+label{font-weight:700}
+.note{border:1px solid #f0b6ba;background:#fff8f6;border-radius:var(--radius);
+ padding:18px 22px;color:#5c2b2e}
+.note a{color:var(--teal);font-weight:750}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:820px){#scenarios{grid-template-columns:1fr}
+ .qgrid{grid-template-columns:1fr}.rail{border-left:0;border-top:1px solid var(--line);
+ padding:18px 0 0}.slip{grid-template-columns:1fr}.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){.qrow,button{transition:none}}
+</style></head><body><div class="wrap">
+<header>
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>BharatVoice Queue<small>Voice-first clinic queue · Sarvam AI</small></span></div>
+<h1>Judge Mode — <em>try it yourself.</em></h1>
+<p class="lede">A patient speaks Kannada, Hindi or English. AI suggests who should be
+seen first — but nothing moves until a human approves. Run a scenario, then approve
+as staff and watch the token move.</p>
+<p><span class="badge" id="modeBadge">MODE …</span><span class="badge" id="quotaBadge">quota …</span></p>
+<p class="mut">10 live judge runs per IP per day (plus a global daily budget), server-enforced
+to protect the Sarvam key. Quota over → recorded-live evidence, never silent mock.</p>
+</header>
+
+<section class="card"><div class="step"><n>1</n><h2>Pick a scenario — or use your mic</h2></div>
+<div id="scenarios"></div>
+<p><button class="mic" id="micBtn">🎙️ Speak instead</button>
+<span class="mut" id="micNote">Browser speech recognition if available; text scenarios always work.</span></p>
+<div id="banner"></div><div id="result" aria-live="polite"></div></section>
+
+<section class="card"><div class="step"><n>2</n><h2>The queue — first-come order</h2></div>
+<p class="mut" id="queueNote">Run the red-flag scenario: the patient arrives
+<b>#14</b>. AI suggests SEE NOW, but the token stays at #14 until staff approve.</p>
+<div class="qgrid"><div id="queueList" aria-label="Queue animation"></div>
+<aside class="rail">
+<div class="moment" aria-label="14 to 1"><span class="from">14</span><span class="arrow">→</span><span class="to">1</span></div>
+<p><b>Only after staff approve.</b><br><span class="mut">AI suggests. A human decides. Then — and only then — the token moves.</span></p>
+<p><button id="approveBtn" disabled>Approve as staff → watch 14 → 1</button></p>
+<p><span class="sim">Simulated replay</span><br>
+<span id="saved">0</span> <b>min saved</b> vs first-come<br>
+<span class="mut">Seeded demo queue, assumed 6-min consult — not measured clinic time.
+Positions skipped × 6 min, replayed from audit; method in README.</span></p>
+</aside></div></section>
+
+<section class="card"><div class="step"><n>3</n><h2>Close the loop — doctor instruction, digit-checked</h2></div>
+<label>Doctor writes (English)<input id="instruction"
+ value="Take 1 tablet twice daily for 5 days. Come back in 15 days."></label>
+<button id="closeBtn" class="ghost" disabled>Translate (Mayura) + speak (Bulbul) + bilingual slip</button>
+<div id="slip" aria-live="polite"></div>
+<p class="mut">Safety gate: digits 1 · 5 · 15 must survive translation exactly,
+or the slip is <b>blocked</b> and staff are alerted. A wrong dose never reaches the patient silently.</p></section>
+
+<p class="note" role="note">⚠️ <b>Not a diagnosis. Demo only — do not share real medical details.
+No audio is stored</b> (processed in memory, then discarded). AI only suggests queue
+priority — clinic staff decide. Emergencies: call <b>112</b>. ·
+<a href="/kiosk">Elder kiosk</a> · <a href="/">Dashboard</a></p></div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let current=null;
+async function health(){const h=await(await fetch('/api/health')).json();
+ modeBadge.textContent='MODE: '+h.mode_badge+(h.mode_badge==='LIVE'?' — real Sarvam calls':' — mock, labelled, not live proof');
+ quotaBadge.textContent='judge runs left today: '+h.judge_quota_remaining+' / '+h.judge_quota_limit;
+ scenarios.innerHTML=Object.entries(h.judge_scenarios).map(([k,v])=>
+  `<button onclick="runScenario('${k}')">${esc(v.title)}</button>`).join('');}
+function drawQueue(heroToken,heroPos,total=14){
+ queueList.style.minHeight=(total*44-6)+'px';let rows='';
+ for(let i=1;i<=total;i++){const hero=i===heroPos;
+  rows+=`<div class="qrow ${hero?'hero':''}" id="row${i}" style="top:${(i-1)*44}px">
+   <span class="qmain"><i class="ava c${i%4}">${i}</i>${hero?'<b>'+esc(heroToken)+'</b> red flag · AI suggests SEE NOW':['Routine check-in','Follow-up visit','Report pickup','Medicine refill'][i%4]}</span>
+   <span class="qtag">${hero?'awaiting staff':'waiting'}</span></div>`;}
+ queueList.innerHTML=rows;}
+async function runScenario(key){
+ const r=await fetch('/api/judge/run',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({scenario:key})});const d=await r.json();
+ banner.innerHTML=d.banner?`<p class="banner">${esc(d.banner)}</p>`:'';
+ if(!d.entry){result.innerHTML='<p>'+esc(d.error||'Recorded-live fallback shown above.')+'</p>'+
+   (d.evidence?.length?'<pre>'+esc(JSON.stringify(d.evidence,null,1))+'</pre>':'');health();return;}
+ current=d.entry;approveBtn.disabled=false;closeBtn.disabled=false;
+ result.innerHTML=`<p><b>${esc(current.token)}</b> · ${esc(current.original)}<br>
+  <span class="mut">Staff see: ${esc(current.english)} · AI suggests
+  <b>${esc(current.ai_suggestion?.urgency)}</b> (${esc(current.ai_suggestion?.engine)}) ·
+  mode ${esc(d.mode)} · runs left ${d.quota_remaining}</span></p>
+  ${current.safety?.escalate?`<p style="color:var(--bad);font-weight:900">🚨 ${esc(current.safety.action)}</p>`:''}`;
+ drawQueue(current.token,current.fifo_position||14,Math.max(14,current.fifo_position||14));
+ queueNote.innerHTML=`Arrived <b>#${current.fifo_position}</b> first-come. `+
+  `AI-suggested position #${current.position} — <b>not applied</b> until you approve.`;
+ health();}
+approveBtn.onclick=async()=>{if(!current)return;
+ const d=await(await fetch('/api/decide/'+current.id,{method:'POST',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({decision:'approve'})})).json();
+ const from=current.fifo_position||14,to=d.entry.position||1;
+ // animate ONLY now, after human approval: hero row slides from -> to
+ const hero=document.getElementById('row'+from);
+ if(hero){hero.style.top=((to-1)*44)+'px';hero.classList.add('moved');
+  hero.querySelector('.qmain').innerHTML='<i class="ava c1">'+to+'</i><b>'+esc(current.token)+'</b> approved by staff ✓';hero.querySelector('.qtag').textContent='now serving';
+  for(let i=to;i<from;i++){const r=document.getElementById('row'+i);
+   if(r)r.style.top=(i*44)+'px';}}
+ const ts=await(await fetch('/api/time-saved')).json();
+ let n=0;const target=(from-to)*6;
+ const tick=setInterval(()=>{n+=2;if(n>=target){n=target;clearInterval(tick);}
+  saved.textContent=n;},30);
+ queueNote.innerHTML=`Staff approved. Token moved <b>${from} → ${to}</b>. `+
+  `Audit replay total saved: ${ts.total_saved_min} min (${esc(ts.method)}).`;
+ approveBtn.disabled=true;};
+closeBtn.onclick=async()=>{if(!current)return;
+ const r=await fetch('/api/close-loop/'+current.id,{method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({instruction:instruction.value})});const d=await r.json();
+ if(d.blocked){slip.innerHTML=`<p class="banner">⛔ BLOCKED: ${esc(d.reason)}<br>`+
+   `Source digits ${esc(d.digit_check.source_digits.join(', '))} ≠ translated `+
+   `${esc(d.digit_check.translated_digits.join(', '))}</p>`;return;}
+ slip.innerHTML=`<div class="slip"><div><b>Doctor (English)</b><p>${esc(d.slip.english)}</p></div>
+  <div><b>Patient (${esc(d.slip.language)})</b><p>${esc(d.slip.patient_text)}</p></div></div>
+  <p class="mut">Digit-check ✅ ${esc(d.slip.digit_check.source_digits.join(' · '))} preserved ·
+  Mayura: ${esc(d.slip.translate_engine)} · Bulbul: ${esc(d.slip.tts_engine)} · mode ${esc(d.slip.mode)}</p>`;
+ if(d.slip.audio_b64){new Audio('data:audio/wav;base64,'+d.slip.audio_b64).play();}
+ else if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(d.slip.patient_text);
+  u.lang=d.slip.language;speechSynthesis.speak(u);}};
+micBtn.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){micNote.textContent='No speech recognition in this browser — use a scenario button.';return;}
+ const rec=new SR();rec.lang='kn-IN';rec.interimResults=false;
+ micNote.textContent='Listening… speak Kannada / Hindi / English';
+ rec.onresult=async e=>{const text=e.results[0][0].transcript;
+  const r=await fetch('/api/judge/run',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({text})});const d=await r.json();
+  banner.innerHTML=d.banner?`<p class="banner">${esc(d.banner)}</p>`:'';
+  if(d.entry){current=d.entry;approveBtn.disabled=false;closeBtn.disabled=false;
+   result.innerHTML=`<p>Heard: <b>${esc(text)}</b> → token ${esc(current.token)}, `+
+    `AI suggests ${esc(current.ai_suggestion?.urgency)}, mode ${esc(d.mode)}</p>`;
+   drawQueue(current.token,current.fifo_position||14,Math.max(14,current.fifo_position||14));}
+  health();};
+ rec.onerror=()=>micNote.textContent='Mic blocked — scenario buttons still work.';
+ rec.start();};
+health();drawQueue('BVQ-—',14);
+</script></body></html>

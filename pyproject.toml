@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bharatvoice-queue"
+version = "3.0.0"
+description = "Voice-first multilingual queue for Indian clinics, powered by Sarvam AI"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools]
+packages = ["app"]

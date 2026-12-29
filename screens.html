@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BharatVoice — Kiosk · Staff · TV</title>
+<meta name="description" content="BharatVoice kiosk, staff console and TV queue screens. Demo only.">
+<style>
+:root{--bg:#faf6ef;--paper:#fffdf8;--ink:#1d2621;--mut:#55635a;--line:#e4dac8;
+--teal:#0b5d4e;--teal-d:#084a3e;--sage:#e7efe4;--amber:#b45309;--amber-bg:#fdf0dd;
+--bad:#b4232e;--bad-bg:#fdeceb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 17px/1.55 -apple-system,"Segoe UI",system-ui,sans-serif;
+ background:radial-gradient(900px 420px at 85% -80px,#f3e5cd 0,transparent 60%),
+ radial-gradient(700px 380px at -120px 240px,#e2ecdd 0,transparent 55%),var(--bg)}
+.wrap{max-width:1080px;margin:auto;padding:30px 22px 52px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.mark{width:42px;height:42px;border-radius:13px;background:var(--teal);display:flex;
+ align-items:center;justify-content:center;gap:3px;flex:none}
+.mark i{width:4px;border-radius:2px;background:#fff}
+.mark i:nth-child(1){height:12px}.mark i:nth-child(2){height:22px;background:#f5b15c}
+.mark i:nth-child(3){height:16px}.mark i:nth-child(4){height:9px}
+.brand small{display:block;font-weight:600;color:var(--mut);letter-spacing:.14em;
+ text-transform:uppercase;font-size:11px}
+h1{font:700 clamp(34px,5vw,50px)/1.05 Georgia,Charter,serif;margin:22px 0 8px;letter-spacing:-.015em}
+h2{font:700 26px Georgia,Charter,serif;margin:6px 0 14px}
+h3{font:700 20px Georgia,Charter,serif}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--paper);
+ border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--paper);
+ padding:9px 18px;border-radius:999px;font-weight:650}
+nav a:hover{border-color:#cdbd9c}
+nav a.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:800}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;
+ padding:26px;margin:16px 0;box-shadow:0 1px 2px rgba(60,45,20,.05),0 14px 34px -22px rgba(60,45,20,.35)}
+input,textarea,select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+ background:#fff;color:var(--ink);font:inherit;margin:8px 0 14px}
+label{font-weight:700}
+button{font:inherit;font-weight:750;cursor:pointer;border-radius:14px;border:1px solid transparent;
+ padding:14px 24px;background:var(--teal);color:#fff;margin:2px 4px 2px 0;
+ transition:transform .15s,background .15s}
+button:hover{background:var(--teal-d);transform:translateY(-1px)}
+button.ghost{background:var(--sage);color:var(--teal-d);border-color:#cfe0cb}
+button.ghost:hover{background:#dbe8d6}
+.mut{color:var(--mut)}
+.big{font:700 clamp(36px,7vw,68px)/1.06 Georgia,Charter,serif;letter-spacing:-.015em}
+.big em{font-style:italic;color:var(--teal)}
+.token{font:700 clamp(52px,10vw,104px)/1 Georgia,serif;color:var(--teal);letter-spacing:-.02em}
+.tvtoken{font:700 34px Georgia,serif;color:var(--teal)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+ padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.who{display:flex;align-items:center;gap:11px}
+.ava{font-style:normal;font-weight:800;width:36px;height:36px;border-radius:50%;
+ background:var(--amber-bg);color:var(--amber);display:inline-flex;align-items:center;justify-content:center}
+.critical{color:var(--bad);font-weight:900}
+.sms{background:#fff;border:1.5px dashed #a9c8a4;padding:14px;border-radius:12px;
+ font-family:ui-monospace,Menlo,monospace}
+.note{border:1px solid #f0b6ba;background:#fff8f6;border-radius:20px;padding:18px 22px;color:#5c2b2e}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--amber);
+ color:#fff;padding:10px;z-index:9;border-radius:8px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* Elder kiosk: 24px body / 28px controls, giant mic, language tiles */
+body.elder{font-size:24px}body.elder input,body.elder textarea{font-size:28px;padding:20px}
+body.elder button{font-size:28px;padding:20px 34px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.tile{font-size:28px;font-weight:900;padding:26px 10px;border-radius:18px;background:#fff;
+ color:var(--ink);border:2px solid var(--line);line-height:1.3}
+.tile:hover{background:var(--amber-bg)}
+.tile.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+#micBtn{width:190px;height:190px;border-radius:50%;font-size:84px;background:var(--teal);
+ display:block;margin:22px auto;border:10px solid var(--sage);
+ box-shadow:0 18px 36px -16px rgba(11,93,78,.6)}
+#micBtn:hover{background:var(--teal-d)}
+#micBtn.listening{background:var(--bad);border-color:var(--bad-bg)}
+@media(max-width:720px){.tiles{grid-template-columns:1fr}.card{padding:20px}
+ body.elder{font-size:21px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style></head><body><a href="#app" class="skip">Skip to main</a><div class="wrap">
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span>BharatVoice Queue<small>Kiosk · Staff · TV</small></span></div>
+<h1>Speak. Token. Your language.</h1>
+<p><span class="badge" id="modeBadge">MODE …</span></p>
+<p class="mut">Saaras hears · Sarvam-105B suggests · Mayura translates · <b>staff decide</b> · Bulbul speaks</p>
+<nav aria-label="Screens"><a href="/kiosk" id="n-kiosk">Patient kiosk</a><a href="/staff" id="n-staff">Staff console</a><a href="/tv" id="n-tv">TV display</a><a href="/judge">Judge Mode</a><a href="/">Dashboard</a></nav>
+<main id="app" tabindex="-1" aria-live="polite" aria-label="BharatVoice screen">Loading…</main>
+<p class="note" role="note">⚠️ <b>Not a diagnosis. Demo only — do not share real medical details.
+No audio is stored</b> (processed in memory, then discarded). AI only suggests queue
+priority — clinic staff decide. For emergencies call <b>112</b> / go to the nearest hospital now.<br>
+<span class="mut">ಇದು ರೋಗನಿರ್ಣಯವಲ್ಲ · यह निदान नहीं है</span></p></div>
+<script>
+const view=location.pathname.slice(1)||'kiosk';document.getElementById('n-'+view)?.classList.add('on');
+const app=document.getElementById('app');fetch('/api/health').then(r=>r.json()).then(h=>{document.getElementById('modeBadge').textContent='MODE: '+h.mode_badge+(h.mode_badge==='LIVE'?' — real Sarvam calls':' — mock fallback, not live proof')}).catch(()=>{});const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function queue(){return (await (await fetch('/api/queue')).json())}
+if(view==='kiosk'){document.body.classList.add('elder');
+let lang='kn-IN';
+app.innerHTML=`<section class="card"><div class="big">Speak. Token.<br><em>Your language.</em></div>
+<div class="tiles" role="group" aria-label="Choose language">
+<button class="tile on" aria-pressed="true" data-lang="kn-IN">ಕನ್ನಡ<br>Kannada</button>
+<button class="tile" aria-pressed="false" data-lang="hi-IN">हिन्दी<br>Hindi</button>
+<button class="tile" aria-pressed="false" data-lang="en-IN">English</button></div>
+<button id="micBtn" aria-label="Tap and speak">🎙️</button>
+<p class="mut" id="micNote" style="text-align:center">Tap the mic and speak. Staff approve every request; AI only suggests.</p>
+<label>Your name<input id="name" autocomplete="name"></label>
+<label>Or type here<textarea id="text" rows="2" placeholder="nanage jwara ide / मुझे बुखार है / fever"></textarea></label>
+<button id="go">Get my token</button><div id="out"></div></section>`;
+document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{lang=t.dataset.lang;
+ document.querySelectorAll('.tile').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-pressed',x===t)});});
+micBtn.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){micNote.textContent='Mic not available here — please type, or ask staff.';return;}
+ const rec=new SR();rec.lang=lang;micBtn.classList.add('listening');
+ micNote.textContent='Listening… speak now';
+ rec.onresult=e=>{text.value=e.results[0][0].transcript;micBtn.classList.remove('listening');
+  micNote.textContent='Heard you. Tap Get my token.';};
+ rec.onerror=()=>{micBtn.classList.remove('listening');
+  micNote.textContent='Could not hear — please type, or ask staff.';};
+ rec.start();};
+document.getElementById('go').onclick=async()=>{const r=await fetch('/api/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name.value,text:text.value,language:lang})});
+const d=await r.json();const e=d.entry;out.innerHTML=e?`<div class="card"><div class="token">${esc(e.token)}</div><p>Position #${e.position} · about ${e.eta_min} min · ${esc(e.language_name)}</p><p class="mut">Please wait for staff approval. Staff will call your token.</p></div>`:`<p>${esc(d.error)}</p>`;
+if(e&&'speechSynthesis' in window){const u=new SpeechSynthesisUtterance('Token '+e.token);u.lang=lang;speechSynthesis.speak(u);}};}
+else if(view==='staff'){async function render(){const d=await queue();app.innerHTML='<h2>Staff console — AI suggests, you decide</h2>'+d.queue.filter(e=>['waiting','approved'].includes(e.status)).map(e=>`<section class="card"><div class="row"><span class="who"><i class="ava">${esc((e.name||'?').trim()[0]||'?')}</i><b>${esc(e.token)} · ${esc(e.name)}</b></span><span class="${e.urgency==='critical'?'critical':''}">${esc(e.urgency)} · #${e.position} · ${e.eta_min} min</span></div>
+${e.safety?.escalate?`<p class="critical">🚨 ${esc(e.safety.action)}</p>`:''}<p>${esc(e.original)}</p><p class="mut">${esc(e.english)} · AI: ${esc(e.ai_suggestion?.urgency)} / ${esc(e.ai_suggestion?.intent)} (${esc(e.ai_suggestion?.engine)})</p>
+<button onclick="decide('${e.id}','approve')">Approve</button> <button class="ghost" onclick="decide('${e.id}','call')">Call</button> <button class="ghost" onclick="decide('${e.id}','reject')">Reject</button></section>`).join('')+
+`<section class="card"><h3>Audit — AI suggestion vs human decision</h3>${d.audit.slice(0,10).map(a=>`<div class="row"><span>${esc(a.action)} ${esc(a.token||'')}</span><span class="mut">AI ${esc(a.ai_suggestion?.urgency||'-')} → human ${esc(a.human_decision?.decision||'pending')}</span></div>`).join('')}</section>`}
+window.decide=async(id,decision)=>{await fetch('/api/decide/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({decision})});render()};render();setInterval(render,5000);}
+else{async function render(){const d=await queue();const now=d.queue.find(e=>e.status==='called'||e.status==='approved');
+app.innerHTML=`<section class="card"><p class="mut">NOW SERVING</p><div class="token">${esc(now?.token||'—')}</div><p class="big">${esc(now?.name||'Please wait')}</p></section>
+<section class="card"><h2>Next</h2>${d.queue.filter(e=>e.position).slice(0,6).map(e=>`<div class="row"><span class="tvtoken">${esc(e.token)}</span><span>#${e.position} · wait ~${e.eta_low_min??e.eta_min}–${e.eta_high_min??e.eta_min} min · <b class="${e.urgency==='critical'?'critical':''}">${esc(e.urgency.toUpperCase())}</b></span></div>`).join('')}<p class="mut">Wait = estimate (patients ahead × consult time), not a promise. Urgency is AI-suggested; staff decide.</p></section>`}
+render();setInterval(render,4000);}
+</script></body></html>

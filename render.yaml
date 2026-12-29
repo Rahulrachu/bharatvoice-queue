@@ -1,0 +1,21 @@
+# Render deploy prep — Judge Mode public link.
+# SARVAM_API_KEY is set in the Render dashboard (sync: false = never in
+# git, never sent to the browser; server-side only). Judge quota
+# (20/IP/day) + BVQ_TRUST_PROXY protect that key from abuse.
+services:
+  - type: web
+    name: bharatvoice-queue
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false        # paste in Render dashboard only
+      - key: BVQ_TRUST_PROXY
+        value: "1"         # real client IP for judge quota
+      - key: BVQ_JUDGE_DAILY_LIMIT
+        value: "20"
+      - key: BVQ_DB
+        value: ":memory:"  # free plan: demo state resets on redeploy
+      - key: PYTHONUNBUFFERED
+        value: "1"

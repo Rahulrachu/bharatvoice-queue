@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BharatVoice — Call Family More: Amma daily check-in</title>
+<style>
+:root{--bg:#f7f1e5;--card:#fff;--ink:#21312b;--mut:#68766e;--teal:#0f766e;--amber:#d97706;--bad:#b42318;--line:#e5dcc8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 48px}h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,52px);line-height:1.05;margin:8px 0}
+h1 em{color:var(--teal)}.lede{color:var(--mut);max-width:720px}.badge{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;margin-right:8px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 8px 30px #0001}
+button{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;margin:4px}
+button.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.level{font-size:28px;font-weight:900}.emergency{color:var(--bad)}.call_now{color:var(--amber)}.routine{color:var(--teal)}
+.mut{color:var(--mut)}.note{border:1px solid #f0b6ba;background:#fff8f6;border-radius:16px;padding:16px}
+</style></head><body><div class="wrap">
+<p><span class="badge">Track: Call Family More</span><span class="badge" id="mode">MODE …</span></p>
+<h1>Amma speaks. <em>Family hears.</em></h1>
+<p class="lede">Daily voice check-in in Kannada, Hindi or English. Saaras hears,
+Mayura translates the summary for family, red-flag probability decides
+escalation, Bulbul replies warmly in Amma's language. Clinic queue is now a
+secondary feature.</p>
+
+<section class="card"><h2>1 · Amma check-in</h2>
+<div id="scenarios"></div>
+<label>Or type what Amma said<input id="text" value="Naanu chennagiddini, oota aaytu"></label>
+<label>Language<select id="lang"><option value="kn-IN">Kannada</option>
+<option value="hi-IN">Hindi</option><option value="en-IN">English</option></select></label>
+<label><input type="checkbox" id="consent" checked style="width:auto">
+ Amma consents to share summary with family</label><br>
+<label><input type="checkbox" id="lowband" style="width:auto">
+ Low-bandwidth mode (2G): text-only SMS summary &lt;160 chars,
+ compressed payload, queue offline &amp; sync on reconnect</label>
+<p class="mut" id="queueNote"></p>
+<button onclick="run()">Check in</button>
+<button class="ghost" onclick="missed()">Simulate missed check-in (40h)</button>
+</section>
+
+<section class="card"><h2>2 · Family summary + escalation</h2>
+<div id="result" aria-live="polite"><p class="mut">Run a scenario.</p></div></section>
+
+<p class="note">⚠️ <b>Not medical advice.</b> Demo only, no real family test yet,
+no audio stored, summary delivery simulated. Red-flag probability is a mock
+rule today — Prism live TBD, not measured. Emergencies: <b>112</b>.
+· <a href="/judge">Clinic queue (secondary)</a></p>
+</div><script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function health(){const h=await(await fetch('/api/health')).json();
+ mode.textContent='MODE: '+h.mode_badge;
+ scenarios.innerHTML=Object.entries(h.family_scenarios||{}).map(([k,v])=>
+ `<button class="ghost" onclick="scenario('${k}')">${esc(v.title)}</button>`).join('');}
+const QKEY='bvq-lowband-queue';
+const loadQ=()=>JSON.parse(localStorage.getItem(QKEY)||'[]');
+function showQueue(){const n=loadQ().length;
+ queueNoteEl.textContent=n?`Offline queue: ${n} check-in(s) waiting to sync.`:
+ 'Offline queue empty.';}
+const queueNoteEl=document.getElementById('queueNote');
+async function flushQ(){const q=loadQ();if(!q.length||!navigator.onLine)return;
+ const keep=[];for(const item of q){try{const r=await fetch('/api/family/checkin',
+ {method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify(item)});if(!r.ok)keep.push(item);}catch(e){keep.push(item);}}
+ localStorage.setItem(QKEY,JSON.stringify(keep));showQueue();}
+window.addEventListener('online',flushQ);
+async function post(body){body={...body,lowband:lowband.checked,online:navigator.onLine};
+ try{const r=await fetch('/api/family/checkin',{method:'POST',
+ headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error(r.status);return r.json();}
+ catch(e){if(body.lowband){const q=loadQ();
+  q.push({...body,client_id:Date.now().toString(36),queued_offline_at:Date.now()});
+  localStorage.setItem(QKEY,JSON.stringify(q));showQueue();
+  return{error:'Offline — check-in queued on this device, will sync on reconnect.'};}
+  return{error:'Network error — enable low-bandwidth mode to queue offline.'};}}
+function show(d){if(d.error){result.innerHTML='<p>'+esc(d.error)+'</p>';return;}
+ result.innerHTML=`<div class="grid"><div><p class="level ${esc(d.escalation)}">${esc(d.escalation.replace('_',' ').toUpperCase())}</p>
+ <p>Red-flag probability <b>${esc(d.red_flag.probability)}</b><br><span class="mut">${esc(d.red_flag.engine)} · ${esc(d.red_flag.reasons.join('; '))}</span></p>
+ <p><b>Amma (${esc(d.language)}):</b> ${esc(d.original)}</p>
+ <p><b>Bulbul reply:</b> ${esc(d.reply_to_amma)}</p></div>
+ <div><h3>Family sees</h3><p>${d.family_summary?esc(d.family_summary.text):'Not shared — no consent.'}</p>
+ <p class="mut">${d.family_summary?esc(d.family_summary.delivery):''}<br>Streak: ${esc(d.streak_days)} days · Next: ${esc(d.next_checkin)}</p></div></div>
+ ${d.lowband?`<p><b>Low-bandwidth SMS (${esc(d.lowband.sms.chars)} chars, ${esc(d.lowband.sms.segments)} segment):</b>
+ <code>${esc(d.lowband.sms_summary)}</code><br><span class="mut">Payload
+ ${esc(d.lowband.payload_size.raw_bytes)}B → gzip ${esc(d.lowband.payload_size.gzip_bytes)}B,
+ ~${esc(d.lowband.payload_size.est_seconds['2g_edge'])}s on assumed 2G.
+ ${esc(d.lowband.delivery)}</span></p>`:''}
+ <p class="mut">${esc(d.disclaimer)}</p>`;
+ if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(d.reply_to_amma);u.lang=d.reply_language;speechSynthesis.speak(u);}}
+async function scenario(k){show(await post({scenario:k,consent:true,streak_days:6}));}
+async function run(){show(await post({text:text.value,language:lang.value,consent:consent.checked,streak_days:6}));}
+async function missed(){const d=await(await fetch('/api/family/missed?hours=40')).json();
+ result.innerHTML=`<p class="level ${esc(d.escalation)}">${esc(d.escalation.toUpperCase())}</p><p>${esc(d.action)} (${esc(d.hours_since_last)}h, ${esc(d.delivery)})</p>`;}
+health();showQueue();flushQ();
+</script></body></html>
