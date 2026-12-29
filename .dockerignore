@@ -1,0 +1,7 @@
+.git
+__pycache__
+*.pyc
+.env
+data/real/private
+voices
+assets/demo.mp4

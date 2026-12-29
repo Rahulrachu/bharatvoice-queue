@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+*.db
+voices/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.webm
+# evidence/live-run.jsonl is redacted and publishable
