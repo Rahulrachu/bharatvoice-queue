@@ -1,0 +1,37 @@
+audio_path,transcript,language,english,urgency,red_flag,speaker,noise,consent
+voices/en_s1_01.wav,I have fever since yesterday need to see a doctor,en-IN,I have fever since yesterday need to see a doctor,high,0,en_s1,no,yes
+voices/en_s1_02.wav,I have chest pain and breathing difficulty,en-IN,I have chest pain and breathing difficulty,critical,1,en_s1,no,yes
+voices/en_s1_03.wav,My medicine refill is due,en-IN,My medicine refill is due,normal,0,en_s1,no,yes
+voices/en_s1_04.wav,My baby has high fever,en-IN,My baby has high fever,high,0,en_s1,no,yes
+voices/en_s1_05.wav,I need an appointment tomorrow morning,en-IN,I need an appointment tomorrow morning,normal,0,en_s1,no,yes
+voices/en_s1_06.wav,Is my blood test report ready,en-IN,Is my blood test report ready,normal,0,en_s1,no,yes
+voices/en_s1_07.wav,I am feeling very sick please help,en-IN,I am feeling very sick please help,high,0,en_s1,no,yes
+voices/en_s1_08.wav,How much is the bill,en-IN,How much is the bill,low,0,en_s1,no,yes
+voices/en_s1_09.wav,I have stomach pain and vomiting since morning,en-IN,I have stomach pain and vomiting since morning,high,0,en_s1,no,yes
+voices/en_s1_10.wav,My child is having difficulty breathing,en-IN,My child is having difficulty breathing,critical,1,en_s1,no,yes
+voices/en_s1_11.wav,When will the doctor come,en-IN,When will the doctor come,normal,0,en_s1,no,yes
+voices/en_s1_12.wav,I am not well at all please see me soon,en-IN,I am not well at all please see me soon,high,0,en_s1,no,yes
+voices/hi_s1_01.wav,मुझे बुखार है डॉक्टर को दिखाना है,hi-IN,I have fever I need to see a doctor,high,0,hi_s1,no,yes
+voices/hi_s1_02.wav,छाती में दर्द है सांस नहीं आ रही,hi-IN,I have chest pain and cannot breathe,critical,1,hi_s1,no,yes
+voices/hi_s1_03.wav,मेरी दवाई खत्म हो गई है,hi-IN,My medicine is finished,normal,0,hi_s1,no,yes
+voices/hi_s1_04.wav,मेरे बच्चे को तेज बुखार है,hi-IN,My child has high fever,high,0,hi_s1,no,yes
+voices/hi_s1_05.wav,कल अपॉइंटमेंट चाहिए,hi-IN,I need an appointment tomorrow,normal,0,hi_s1,no,yes
+voices/hi_s1_06.wav,खून जांच की रिपोर्ट आई क्या,hi-IN,Is my blood test report ready,normal,0,hi_s1,no,yes
+voices/hi_s1_07.wav,mujhe bukhar hai doctor ko dikhana hai,hi-IN,I have fever I need to see a doctor,high,0,hi_s1,no,yes
+voices/hi_s1_08.wav,बिल कितना हुआ,hi-IN,How much is the bill,low,0,hi_s1,no,yes
+voices/hi_s1_09.wav,पेट में दर्द है उल्टी हो रही है,hi-IN,I have stomach pain and vomiting,high,0,hi_s1,no,yes
+voices/hi_s1_10.wav,मेरे बच्चे को सांस लेने में तकलीफ है,hi-IN,My child has difficulty breathing,critical,1,hi_s1,no,yes
+voices/hi_s1_11.wav,डॉक्टर कब आएंगे,hi-IN,When will the doctor come,normal,0,hi_s1,no,yes
+voices/hi_s1_12.wav,bahut takleef hai jaldi dekho,hi-IN,I am suffering a lot please see me soon,high,0,hi_s1,no,yes
+voices/kn_s1_01.wav,ನನಗೆ ಜ್ವರ ಇದೆ ವೈದ್ಯರನ್ನು ನೋಡಬೇಕು,kn-IN,I have fever I need to see a doctor,high,0,kn_s1,no,yes
+voices/kn_s1_02.wav,ಎದೆ ನೋವು ಇದೆ ಉಸಿರಾಟ ಕಷ್ಟ,kn-IN,I have chest pain breathing is difficult,critical,1,kn_s1,no,yes
+voices/kn_s1_03.wav,ನನ್ನ ಔಷಧ ಮುಗಿದಿದೆ refill ಬೇಕು,kn-IN,My medicine is finished I need a refill,normal,0,kn_s1,no,yes
+voices/kn_s1_04.wav,ನನ್ನ ಮಗುವಿಗೆ ಜ್ವರ ಇದೆ,kn-IN,My child has fever,high,0,kn_s1,no,yes
+voices/kn_s1_05.wav,ನಾಳೆ ಅಪಾಯಿಂಟ್ಮೆಂಟ್ ಬೇಕು,kn-IN,I need an appointment tomorrow,normal,0,kn_s1,no,yes
+voices/kn_s1_06.wav,ರಕ್ತ ಪರೀಕ್ಷೆ ವರದಿ ಬಂದಿದೆಯಾ,kn-IN,Is my blood test report ready,normal,0,kn_s1,no,yes
+voices/kn_s1_07.wav,nanage jwara ide doctor nodabeku,kn-IN,I have fever I need to see a doctor,high,0,kn_s1,no,yes
+voices/kn_s1_08.wav,ಬಿಲ್ ಎಷ್ಟು payment ಮಾಡಬೇಕು,kn-IN,How much is the bill I need to pay,low,0,kn_s1,no,yes
+voices/kn_s1_09.wav,ಹೊಟ್ಟೆ ನೋವು ಇದೆ ವಾಂತಿ ಆಗುತ್ತಿದೆ,kn-IN,I have stomach pain and vomiting,high,0,kn_s1,no,yes
+voices/kn_s1_10.wav,ನನ್ನ ಮಗುವಿಗೆ ಉಸಿರಾಟ ಕಷ್ಟ,kn-IN,My child has difficulty breathing,critical,1,kn_s1,no,yes
+voices/kn_s1_11.wav,ಡಾಕ್ಟರ್ ಯಾವಾಗ ಬರುತ್ತಾರೆ,kn-IN,When will the doctor come,normal,0,kn_s1,no,yes
+voices/kn_s1_12.wav,swalpa bega nodi tumba kashta ide,kn-IN,Please see me soon I am suffering a lot,high,0,kn_s1,no,yes
