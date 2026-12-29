@@ -1,0 +1,67 @@
+{
+  "mode": "MOCK",
+  "key_present": false,
+  "key_shown": false,
+  "models": {
+    "stt": "saaras:v4",
+    "llm": "sarvam-105b",
+    "translate": "mayura:v1",
+    "tts": "bulbul:v4-flash"
+  },
+  "all_steps_ok": true,
+  "steps": [
+    {
+      "step": "1_bulbul_sample_audio",
+      "status": "ok",
+      "latency_ms": 0.0,
+      "engine": "browser speechSynthesis (mock)",
+      "model": "bulbul:v4-flash",
+      "audio_bytes": 0
+    },
+    {
+      "step": "2_saaras_stt",
+      "status": "ok",
+      "latency_ms": 0.0,
+      "transcript": "",
+      "language": "kn-IN",
+      "engine": "mock (no key)",
+      "model": "saaras:v4"
+    },
+    {
+      "step": "3_mayura_kn_en",
+      "status": "ok",
+      "latency_ms": 0.0,
+      "text": "ನನಗೆ ಜ್ವರ ಇದೆ, ಎರಡು ದಿನದಿಂದ",
+      "engine": "mock dictionary",
+      "model": "mayura:v1"
+    },
+    {
+      "step": "4_sarvam105b_intake",
+      "status": "ok",
+      "latency_ms": 0.0,
+      "intent": "fever_illness",
+      "urgency": "high",
+      "summary": "ನನಗೆ ಜ್ವರ ಇದೆ, ಎರಡು ದಿನದಿಂದ",
+      "questions": [],
+      "engine": "mock rule triage",
+      "model": "sarvam-105b"
+    },
+    {
+      "step": "5_mayura_en_kn_callback",
+      "status": "ok",
+      "latency_ms": 0.0,
+      "text": "Your token is B V Q 101. Please wait, we will call you.",
+      "engine": "mock dictionary",
+      "model": "mayura:v1"
+    },
+    {
+      "step": "6_bulbul_token",
+      "status": "ok",
+      "latency_ms": 0.0,
+      "engine": "browser speechSynthesis (mock)",
+      "model": "bulbul:v4-flash",
+      "audio_bytes": 0
+    }
+  ],
+  "note": "MOCK dry run — NOT live proof; rerun with SARVAM_API_KEY"
+}

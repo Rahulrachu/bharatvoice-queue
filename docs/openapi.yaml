@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: BharatVoice Queue API
+  version: 3.0.0
+  description: >
+    Voice-first multilingual queue. Patients speak Kannada/Hindi/English;
+    Sarvam Saaras transcribes, Mayura translates, explainable triage
+    prioritises, a human doctor approves, Bulbul speaks the callback.
+servers:
+  - url: http://localhost:8765
+paths:
+  /api/health:
+    get:
+      summary: Health, mode (mock/sarvam-live), models, languages, venues
+      responses: {'200': {description: OK}}
+  /api/queue:
+    get:
+      summary: Priority-ordered queue + metrics + recent audit trail
+      responses: {'200': {description: OK}}
+  /api/stats:
+    get:
+      summary: Metrics + audit trail
+      responses: {'200': {description: OK}}
+  /api/request:
+    post:
+      summary: Create a patient request (text; language auto-detected)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                name: {type: string, example: Lakshmi}
+                text: {type: string, example: "ನನಗೆ ಜ್ವರ ಇದೆ, ವೈದ್ಯರನ್ನು ನೋಡಬೇಕು"}
+                language: {type: string, enum: [kn-IN, hi-IN, en-IN], nullable: true}
+                venue: {type: string, enum: [clinic, pharmacy, lab, shop]}
+                phone: {type: string}
+      responses:
+        '201': {description: Entry created with token, triage reasons, ETA}
+        '400': {description: text required}
+        '429': {description: rate limit exceeded}
+  /api/audio:
+    post:
+      summary: Create request from voice audio (Sarvam Saaras STT, live mode)
+      parameters:
+        - {name: X-Name, in: header, schema: {type: string}}
+        - {name: X-Language, in: header, schema: {type: string}}
+        - {name: X-Venue, in: header, schema: {type: string}}
+        - {name: X-Filename, in: header, schema: {type: string}}
+      requestBody:
+        content:
+          audio/webm: {schema: {type: string, format: binary}}
+      responses:
+        '201': {description: Entry created from transcript}
+        '200': {description: Mock mode notice when no SARVAM_API_KEY}
+  /api/decide/{id}:
+    post:
+      summary: Doctor decision (human-in-the-loop)
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+        - {name: X-Role, in: header, schema: {type: string, enum: [doctor, admin]},
+           description: Required when BVQ_REQUIRE_AUTH=1}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: {type: string, enum: [approve, reject, call, done]}
+                note: {type: string}
+      responses:
+        '200': {description: Updated entry with local-language callback}
+        '403': {description: doctor role required (auth mode)}
+        '404': {description: entry not found}
+  /api/demo:
+    post:
+      summary: Reset and seed 8 demo patients (2 pre-approved)
+      responses: {'200': {description: Seeded queue}}
+  /api/simulate:
+    post:
+      summary: Simulate one new patient arrival
+      responses: {'201': {description: New entry}}
+  /api/reset:
+    post:
+      summary: Clear queue and audit trail
+      responses: {'200': {description: Cleared}}
+  /api/export.csv:
+    get:
+      summary: Download queue as CSV (UTF-8 BOM for Excel)
+      responses: {'200': {description: CSV file}}
+  /api/export.json:
+    get:
+      summary: Download queue, metrics and audit as JSON
+      responses: {'200': {description: JSON file}}
+components:
+  schemas:
+    Entry:
+      type: object
+      properties:
+        id: {type: string}
+        token: {type: string, example: BVQ-104}
+        name: {type: string}
+        language: {type: string, enum: [kn-IN, hi-IN, en-IN]}
+        language_confidence: {type: number}
+        original: {type: string}
+        english: {type: string}
+        intent: {type: string}
+        urgency: {type: string, enum: [critical, high, normal, low]}
+        score: {type: integer}
+        triage_reasons: {type: array, items: {type: string}}
+        status: {type: string, enum: [waiting, approved, rejected, called, done]}
+        eta_min: {type: integer}
+        position: {type: integer, nullable: true}
+        callback: {type: string, nullable: true}

@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-25T05:30:13.609217+00:00",
+  "ready_to_submit": false,
+  "blockers": [
+    "live_sarvam_proof",
+    "real_voice_metrics",
+    "track_locked"
+  ],
+  "checks": [
+    {
+      "id": "live_sarvam_proof",
+      "ok": false,
+      "detail": "0 LIVE ok rows (0 steps), 264 MOCK rows (mock never counts as live)"
+    },
+    {
+      "id": "real_voice_metrics",
+      "ok": false,
+      "detail": "0 consenting clips measured (need 30-50; 0 = NOT MEASURED)"
+    },
+    {
+      "id": "demo_video",
+      "ok": true,
+      "detail": "assets/demo.mp4 present (synthetic voices labelled; real-voice demo still pending)"
+    },
+    {
+      "id": "track_locked",
+      "ok": false,
+      "detail": "README still says Track: TBD (lock 25 Dec)"
+    },
+    {
+      "id": "load_test",
+      "ok": true,
+      "detail": "mock in-process: 100 patients, p90 15.45 ms, dedupe_ok=True (no Sarvam network claimed)"
+    },
+    {
+      "id": "synthetic_regression_labelled",
+      "ok": true,
+      "detail": "synthetic 6,000-row scores are rule regression only, not accuracy (see docs/metrics-report.md)"
+    }
+  ],
+  "live_rows": 0,
+  "mock_rows": 264,
+  "real_voice_clips": 0,
+  "artifacts": {
+    "README.md": {
+      "sha256": "c9b02a4f082d2e7ead6f49bf8f5d48461dca7888a13f57b3fcf5766b3c8ec749",
+      "bytes": 20342
+    },
+    "JUDGES.md": {
+      "sha256": "dd71072b0ae00b5a693c02c4efc71c59c156fd74fb1e7b23bec890e02037a83d",
+      "bytes": 767
+    },
+    "SUBMISSION.md": {
+      "sha256": "4f90b02008db8b5d4ddd6b44f6ce316728fde9d14ceee0abb5d12c2e0d132aa2",
+      "bytes": 6795
+    },
+    "docs/metrics-report.json": {
+      "sha256": "3ab4501c05a172b0605d9738a3e57247e1ed96db373c34e3304aec21c2699c1f",
+      "bytes": 1360
+    },
+    "docs/real-eval-report.json": {
+      "sha256": "6f05dca76e4ee32bf7eb20aa6d48f945a72f4ffc38c4c993170b149853cde2ae",
+      "bytes": 211
+    },
+    "docs/live-proof.md": {
+      "sha256": "2db89db5aae79ad91b29393592a2975437ed963827906f1566120b65943bca73",
+      "bytes": 629
+    },
+    "docs/load-test.json": {
+      "sha256": "890e265f9c5cf142496a63999bbab53c7e73f5e5d700523baee677afc3583ba1",
+      "bytes": 319
+    },
+    "docs/honest-failure-slide.md": {
+      "sha256": "dd1b7c8be3ffe73e709014b2de04ffcdae810e8fa93a2cdd0427cae9ea89ef85",
+      "bytes": 587
+    },
+    "evidence/live-run.jsonl": {
+      "sha256": "cac6fb8ef56fa01330fa8c59ea4997e4e20b8946f4e494ec4713b54945459d99",
+      "bytes": 55573
+    },
+    "assets/demo.mp4": {
+      "sha256": "62afcd68ff0a0cd6a4407c83c21f2d2e4eaf9832265f9ba612386ea821f5f3ef",
+      "bytes": 5900274
+    },
+    "assets/screenshot-judge-v2.png": {
+      "sha256": "b50d11f1e946efae96b60dfe1b5bf8757cb38837de43cff8fb63412d11db779e",
+      "bytes": 142595
+    },
+    "assets/screenshot-kiosk-v2.png": {
+      "sha256": "e8a5191270ef998cb1972b16a7f6d9278ca64de88ac515956e517256ef787f6b",
+      "bytes": 58794
+    }
+  },
+  "missing_artifacts": [],
+  "honesty": "Derived from repo artifacts only. MOCK != LIVE, synthetic != accuracy, simulated SMS != sent."
+}
