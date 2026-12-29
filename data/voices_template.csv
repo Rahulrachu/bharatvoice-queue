@@ -1,0 +1,4 @@
+audio_path,transcript,language,english,urgency,red_flag,speaker,noise,consent
+voices/kn_s1_01.m4a,ನನಗೆ ಜ್ವರ ಇದೆ ವೈದ್ಯರನ್ನು ನೋಡಬೇಕು,kn-IN,I have fever I need to see a doctor,high,0,kn_s1,no,yes
+voices/hi_s1_02.m4a,छाती में दर्द है सांस नहीं आ रही,hi-IN,I have chest pain and cannot breathe,critical,1,hi_s1,no,yes
+voices/en_s1_01.m4a,I have fever since yesterday need to see a doctor,en-IN,I have fever since yesterday need to see a doctor,high,0,en_s1,no,yes

@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:20,000
+[DRAFT subtitles — real family voices pending]
+New Year resolution: call family more. But Amma speaks Kannada, family reads English, and busy days win.
+
+2
+00:00:20,000 --> 00:00:55,000
+Amma's routine check-in in Kannada. Saaras hears, Mayura makes the summary for family, Bulbul replies in Kannada. Streak day 6 (seeded demo).
+
+3
+00:00:55,000 --> 00:01:20,000
+Family sees the English summary plus the original. Consent first. Delivery is simulated in this demo.
+
+4
+00:01:20,000 --> 00:01:45,000
+Red-flag scenario: the probability jumps, escalation is emergency — call 112, family alerted. Not medical advice.
+
+5
+00:01:45,000 --> 00:02:05,000
+"No chest pain" is not an emergency — negation is handled in Kannada, Hindi and English.
+
+6
+00:02:05,000 --> 00:02:25,000
+No check-in for 40 hours also alerts the family.
+
+7
+00:02:25,000 --> 00:02:45,000
+Measured on real clips, speakers: n — fill only after the live run. The honest failure is shown too.
+
+8
+00:02:45,000 --> 00:03:00,000
+Amma speaks. Family hears. Every day. BharatVoice — Call Family More.

@@ -1,0 +1,84 @@
+{
+  "seed": [
+    {
+      "name": "Lakshmi",
+      "text": "ನನಗೆ ಜ್ವರ ಇದೆ, ವೈದ್ಯರನ್ನು ನೋಡಬೇಕು",
+      "language": "kn-IN",
+      "venue": "clinic"
+    },
+    {
+      "name": "Arjun",
+      "text": "मुझे बुखार है, डॉक्टर को दिखाना है",
+      "language": "hi-IN",
+      "venue": "clinic"
+    },
+    {
+      "name": "Meera",
+      "text": "My medicine refill is due, prescription attached",
+      "language": "en-IN",
+      "venue": "pharmacy"
+    },
+    {
+      "name": "Ravi",
+      "text": "ಎದೆ ನೋವು ಇದೆ, ಉಸಿರಾಟ ಕಷ್ಟ",
+      "language": "kn-IN",
+      "venue": "clinic"
+    },
+    {
+      "name": "Priya",
+      "text": "मेरे बच्चे को तेज बुखार है",
+      "language": "hi-IN",
+      "venue": "clinic"
+    },
+    {
+      "name": "Anita",
+      "text": "Need blood test report, please share result",
+      "language": "en-IN",
+      "venue": "lab"
+    },
+    {
+      "name": "Suresh",
+      "text": "nanage jwara ide, doctor nodabeku",
+      "language": null,
+      "venue": "clinic"
+    },
+    {
+      "name": "Kavya",
+      "text": "mujhe bukhar hai, doctor ko dikhana hai",
+      "language": null,
+      "venue": "clinic"
+    }
+  ],
+  "simulation_pool": [
+    {
+      "name": "Deepa",
+      "text": "ನನ್ನ ಔಷಧ ಮುಗಿದಿದೆ, refill ಬೇಕು",
+      "language": null,
+      "venue": "pharmacy"
+    },
+    {
+      "name": "Mohan",
+      "text": "मेरी दवाई खत्म हो गई है",
+      "language": null,
+      "venue": "pharmacy"
+    },
+    {
+      "name": "Farhan",
+      "text": "Appointment for checkup tomorrow morning",
+      "language": "en-IN",
+      "venue": "clinic"
+    },
+    {
+      "name": "Geeta",
+      "text": "ಬಿಲ್ ಎಷ್ಟು? payment ಮಾಡಬೇಕು",
+      "language": null,
+      "venue": "clinic"
+    },
+    {
+      "name": "Imran",
+      "text": "Parcel pickup order ready hai kya",
+      "language": null,
+      "venue": "shop"
+    }
+  ]
+}
