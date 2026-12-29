@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BharatVoice Queue — Speak. Triage. Token. In your language.</title>
+<meta name="description" content="Voice-first multilingual queue for Indian clinics. Kannada, Hindi, English. Powered by Sarvam Saaras, Mayura and Bulbul.">
+<style>
+:root{--bg:#070b16;--panel:#0e1628;--panel2:#121e36;--line:#22345c;--txt:#eef3ff;--mut:#9db1d6;--acc:#ff9933;--acc2:#2dd4bf;--bad:#fb7185;--warn:#fbbf24;--ok:#34d399;--r:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1d3a6e55,transparent),radial-gradient(800px 400px at 0 0,#ff993322,transparent),var(--bg);color:var(--txt)}
+a{color:var(--acc2)}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{display:flex;gap:14px;align-items:center}.mark{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--acc),#e11d78 55%,#2563eb);display:grid;place-items:center;font-size:28px;box-shadow:0 12px 32px #0008}
+h1{margin:0;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em}h1 span{background:linear-gradient(90deg,var(--acc),#fda4af,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--mut);margin-top:4px;font-size:16px}.pill{border:1px solid var(--line);background:#0b1426cc;padding:8px 12px;border-radius:999px;color:var(--mut);font-size:13px}
+.pill b{color:var(--txt)}.live{color:var(--ok)}
+.hero{margin:22px 0;padding:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#132344ee,#0b1426ee);display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.hero h2{margin:0 0 8px;font-size:clamp(22px,3vw,34px);line-height:1.15}.hero p{color:var(--mut);line-height:1.6;margin:0}
+.chain{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.step{background:#0a1222;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px}.step b{display:block;font-size:14px}.arrow{align-self:center;color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#0a1222;border:1px solid var(--line);border-radius:16px;padding:16px}.stat .n{font-size:32px;font-weight:800}.stat .l{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 18px 40px #0006}
+.card h3{margin:0 0 6px;font-size:19px}.sub{color:var(--mut);font-size:14px;line-height:1.5}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+input,select,textarea{width:100%;background:#08101f;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px}
+textarea{min-height:96px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;background:#1e2c4d;color:var(--txt);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.15)}.primary{background:linear-gradient(135deg,var(--acc),#e11d78);color:white;border:0;width:100%;padding:15px;font-size:17px;margin-top:16px}
+.mic{width:100%;padding:14px;background:#0f766e;color:white;border:0}.mic.rec{background:#be123c;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.65}}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.preset{font-size:13px;padding:8px 10px;border-radius:999px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar .btn{padding:9px 12px;font-size:14px}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.chart{background:#0a1222;border:1px solid var(--line);border-radius:16px;padding:14px}.chart h4{margin:0 0 10px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.bar{margin:8px 0;font-size:13px}.bar .top{display:flex;justify-content:space-between;color:var(--mut)}.track{height:9px;background:#16233f;border-radius:99px;overflow:hidden;margin-top:4px}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc2),#38bdf8)}
+.fill.critical{background:var(--bad)}.fill.high{background:var(--warn)}.fill.normal{background:#38bdf8}.fill.low{background:#64748b}
+.entry{border:1px solid var(--line);background:#0a1222;border-radius:16px;padding:16px;margin:12px 0}
+.entry.critical{border-color:#fb718588;box-shadow:0 0 0 1px #fb718533,0 10px 30px #fb718522}
+.ehead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.token{font-weight:900;font-size:20px}.pos{color:var(--acc2);font-weight:700}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.badge{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.badge.critical{color:#fff;background:#be123c;border:0}.badge.high{color:#111;background:var(--warn);border:0}.badge.approved,.badge.called{color:#052e22;background:var(--ok);border:0}.badge.rejected{color:#fff;background:#475569;border:0}
+.orig{font-size:18px;line-height:1.5}.eng{color:var(--mut);margin-top:4px}
+.why{background:#0d1930;border-left:3px solid var(--acc2);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:13px;color:#c7d6f5;line-height:1.6}
+.callback{background:#10251f;border:1px solid #14532d;border-radius:12px;padding:12px;margin-top:10px;line-height:1.6}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions .btn{padding:9px 13px}
+.approve{background:#065f46}.call{background:#075985}.reject{background:#334155}.speak{background:#7c2d12}
+.audit{font-size:13px;color:var(--mut);line-height:1.9;max-height:220px;overflow:auto}
+.toast{position:fixed;right:18px;bottom:18px;background:#ecfdf5;color:#064e3b;padding:14px 18px;border-radius:14px;font-weight:700;box-shadow:0 16px 40px #0009;display:none;max-width:90vw}
+footer{color:var(--mut);text-align:center;padding:28px;font-size:14px;line-height:1.7}
+.sr{position:absolute;left:-9999px}
+@media(max-width:900px){.hero,.grid{grid-template-columns:1fr}.charts{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><a class="sr" href="#main">Skip to main content</a><div class="wrap">
+<header><div class="logo"><div class="mark" aria-hidden="true">🎙️</div><div>
+<h1>BharatVoice <span>Queue</span></h1><div class="tag">Speak. Triage. Token. In your language.</div></div></div>
+<div class="pill" id="modePill" role="status">Connecting…</div></header>
+
+<section class="hero" aria-label="How it works"><div>
+<h2>India's clinics don't need another app.<br>They need a voice that understands Bharat.</h2>
+<p>A patient speaks Kannada, Hindi or English — even romanised. BharatVoice transcribes, translates, explainably triages urgency, and a human doctor approves. The token is spoken back in the patient's own language. No typing. No English barrier. No silent waiting room.</p>
+<div class="chain" aria-label="Sarvam AI pipeline">
+<div class="step"><b>🎤 Saaras v4</b>Speech → text</div><div class="arrow">→</div>
+<div class="step"><b>🌐 Mayura v1</b>Translate</div><div class="arrow">→</div>
+<div class="step"><b>🧠 Triage</b>Explainable urgency</div><div class="arrow">→</div>
+<div class="step"><b>👩‍⚕️ Doctor</b>Human approves</div><div class="arrow">→</div>
+<div class="step"><b>🔊 Bulbul</b>Callback voice</div></div></div>
+<div class="stats" id="stats" aria-live="polite"></div></section>
+
+<main class="grid" id="main" tabindex="-1">
+<section class="card" aria-label="Patient request">
+<h3>Patient: just speak</h3><p class="sub">Tap mic or type in Kannada / Hindi / English. Language is auto-detected, including romanised “nanage jwara ide”.</p>
+<label for="name">Name</label><input id="name" value="Lakshmi" autocomplete="name">
+<div class="row"><div><label for="venue">Venue</label><select id="venue">
+<option value="clinic">Clinic</option><option value="pharmacy">Pharmacy</option>
+<option value="lab">Diagnostics lab</option><option value="shop">Local shop</option></select></div>
+<div><label for="lang">Language</label><select id="lang">
+<option value="">Auto-detect ✨</option><option value="kn-IN">ಕನ್ನಡ Kannada</option>
+<option value="hi-IN">हिन्दी Hindi</option><option value="en-IN">English</option></select></div></div>
+<label for="text">Your request</label>
+<textarea id="text" lang="kn">ನನಗೆ ಜ್ವರ ಇದೆ, ವೈದ್ಯರನ್ನು ನೋಡಬೇಕು</textarea>
+<button class="btn mic" id="micBtn" type="button">🎤 Tap &amp; speak</button>
+<button class="btn primary" id="sendBtn" type="button">Get my token →</button>
+<div class="presets" aria-label="Demo phrases">
+<button class="btn preset" data-name="Ravi" data-text="ಎದೆ ನೋವು ಇದೆ, ಉಸಿರಾಟ ಕಷ್ಟ">🚨 Kannada emergency</button>
+<button class="btn preset" data-name="Priya" data-text="मेरे बच्चे को तेज बुखार है">👶 Hindi child fever</button>
+<button class="btn preset" data-name="Suresh" data-text="nanage jwara ide, doctor nodabeku">Roman Kannada</button>
+<button class="btn preset" data-name="Kavya" data-text="mujhe bukhar hai, doctor ko dikhana hai">Roman Hindi</button>
+<button class="btn preset" data-name="Meera" data-text="My medicine refill is due">💊 Refill</button>
+</div>
+<p class="sub" id="voiceNote"></p>
+<hr style="border-color:var(--line);margin:20px 0">
+<h3>Judge demo controls</h3><p class="sub">30-second wow: reset demo → emergency preset → approve → hear callback.</p>
+<div class="toolbar">
+<button class="btn" id="demoBtn" type="button">▶ Reset demo patients</button>
+<button class="btn" id="simBtn" type="button">➕ Simulate arrival</button>
+<button class="btn" id="autoBtn" type="button" aria-pressed="false">⏵ Live simulation</button>
+<a class="btn" href="/api/export.csv" style="text-decoration:none">⬇ CSV</a>
+<a class="btn" href="/api/export.json" style="text-decoration:none">⬇ JSON</a>
+<a class="btn" href="/api/audit.csv" style="text-decoration:none" aria-label="Download audit trail CSV">⬇ Audit CSV</a>
+<span class="pill" id="offlinePill" role="status" aria-live="polite">Online</span>
+</div></section>
+
+<section class="card" aria-label="Doctor dashboard">
+<h3>Doctor dashboard — priority queue</h3>
+<p class="sub">Critical jumps first. Every triage decision shows its reasons. Human approves every callback — AI never decides alone.</p>
+<div class="charts" id="charts"></div>
+<div id="queue" aria-live="polite"></div>
+<h3 style="margin-top:22px">Audit trail</h3><div class="audit" id="audit"></div>
+</section></main>
+<footer>⚠️ Not a diagnosis. Demo only — do not share real medical details. No audio is stored (processed in memory, then discarded). AI suggests queue priority, staff decide. Emergency: call 112.<br>Built for Sarvam Year-End Hackathon · Saaras v4 · Mayura v1 · Bulbul · Zero-dependency Python<br>
+Impact: one voice interface for clinics, pharmacies, labs &amp; shops across India's languages.</footer>
+</div><div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let auto=null;
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",4200)}
+async function api(path,opts={}){const r=await fetch(path,{headers:{"Content-Type":"application/json"},...opts});const d=await r.json();if(!r.ok)throw new Error(d.error||r.status);return d}
+function bars(title,obj,cls=""){const max=Math.max(1,...Object.values(obj||{}));
+ return `<div class="chart"><h4>${title}</h4>${Object.entries(obj||{}).map(([k,v])=>
+ `<div class="bar"><div class="top"><span>${esc(k)}</span><b>${v}</b></div><div class="track"><div class="fill ${cls||esc(k)}" style="width:${v/max*100}%"></div></div></div>`).join("")||"<p class=sub>No data yet</p>"}</div>`}
+function speak(text,lang,audio){if(audio){new Audio("data:audio/wav;base64,"+audio).play();return}
+ const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}
+async function decide(id,decision,urgency){let override_reason="";
+ if(decision==="reject"&&["high","critical"].includes(urgency)){override_reason=prompt("Doctor override reason (required, goes in audit):")||"";if(!override_reason){toast("Override reason required");return}}
+ const d=await api("/api/decide/"+id,{method:"POST",body:JSON.stringify({decision,override_reason})});
+ toast(`${d.entry.token} ${d.entry.status}`);if(d.entry.callback)speak(d.entry.callback,d.entry.language,d.entry.audio_b64);load()}
+function entryHTML(e){return `<article class="entry ${e.urgency}">
+ <div class="ehead"><div><span class="token">${esc(e.token)}</span> · ${esc(e.name)}
+ ${e.position?`<span class="pos">#${e.position} in queue · ETA ${e.eta_min} min</span>`:""}</div>
+ <span class="badge ${e.status}">${esc(e.status)}</span></div>
+ <div class="badges"><span class="badge ${e.urgency}">${esc(e.urgency)} · score ${e.score}</span>
+ <span class="badge">${esc(e.language_name)} ${Math.round(e.language_confidence*100)}%</span>
+ <span class="badge">${esc(e.intent.replaceAll("_"," "))}</span><span class="badge">${esc(e.venue)}</span>
+ <span class="badge">SLA ${e.sla_min} min</span><span class="badge" title="${esc(e.method||'')}">⏱ ETA ${e.eta_min} min (${e.eta_low_min??e.eta_min}–${e.eta_high_min??e.eta_min})</span><span class="badge">triage ${Math.round(e.triage_confidence*100)}%</span></div>
+ <div class="orig" lang="${e.language.slice(0,2)}">${esc(e.original)}</div>
+ <div class="eng">🇬🇧 ${esc(e.english)} <span>(${esc(e.translate_engine)})</span></div>
+ <div class="why"><b>Why this priority?</b><br>${e.triage_reasons.map(esc).join("<br>")}
+ <br>Language: ${esc(e.language_evidence)}</div>
+ ${e.callback?`<div class="callback">🔊 <b>Callback (${esc(e.callback_engine)}${e.tts_engine?" · "+esc(e.tts_engine):""}):</b><br>${esc(e.callback)}</div>`:""}
+ <div class="actions">
+ ${e.status==="waiting"?`<button class="btn approve" onclick="decide('${e.id}','approve')">✅ Approve</button>
+ <button class="btn reject" onclick="decide('${e.id}','reject','${e.urgency}')">Reject</button>`:""}
+ ${e.status==="approved"?`<button class="btn call" onclick="decide('${e.id}','call')">📣 Call now</button>`:""}
+ ${e.status==="called"?`<button class="btn approve" onclick="decide('${e.id}','done')">✔ Done</button>`:""}
+ ${e.callback?`<button class="btn speak" onclick='speak(${JSON.stringify(e.callback)},${JSON.stringify(e.language)},${JSON.stringify(e.audio_b64)})'>🔊 Hear callback</button>`:""}
+ </div></article>`}
+async function load(){try{const d=await api("/api/queue"),m=d.metrics;
+ $("modePill").innerHTML=m.mode==="sarvam-live"?'<span class="live">●</span> <b>MODE: LIVE</b> Saaras · Mayura · Bulbul':'<span class="live">●</span> <b>MODE: MOCK</b> add SARVAM_API_KEY for live Sarvam (mock is not live proof)';
+ $("stats").innerHTML=[[m.active,"in queue now"],[m.critical_waiting,"critical waiting"],[m.avg_eta_min+" min","avg ETA"],[m.total,"requests handled"]]
+  .map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+ $("charts").innerHTML=bars("By urgency",m.by_urgency)+bars("By language",m.by_language)+bars("By intent",m.by_intent);
+ $("queue").innerHTML=d.queue.map(entryHTML).join("")||'<p class="sub">Queue empty — send a request.</p>';
+ $("audit").innerHTML=d.audit.map(a=>`${new Date(a.ts*1000).toLocaleTimeString()} · <b>${esc(a.token)}</b> ${esc(a.action)} ${esc(a.detail)}`).join("<br>");
+}catch(e){toast("Load failed: "+e.message)}}
+const OFFLINE_KEY="bvq-offline-queue";
+function offlineQueue(){try{return JSON.parse(localStorage.getItem(OFFLINE_KEY)||"[]")}catch{return[]}}
+function setOffline(q){localStorage.setItem(OFFLINE_KEY,JSON.stringify(q));const el=$("offlinePill");if(el)el.textContent=q.length?`Offline queued: ${q.length} (syncs automatically)`:(navigator.onLine?"Online":"Offline")}
+async function syncOffline(){const q=offlineQueue();if(!q.length||!navigator.onLine)return;
+ try{const d=await api("/api/sync",{method:"POST",body:JSON.stringify({requests:q})});
+  setOffline(q.filter((_,i)=>!d.results[i]?.ok));toast(`Synced ${d.synced} offline request(s)`);load()}catch{}}
+window.addEventListener("online",syncOffline);window.addEventListener("offline",()=>setOffline(offlineQueue()));
+$("sendBtn").onclick=async()=>{const payload={name:$("name").value,text:$("text").value,language:$("lang").value||null,venue:$("venue").value,
+ client_id:(crypto.randomUUID?crypto.randomUUID():"c"+Date.now()+Math.random())};
+ try{const d=await api("/api/request",{method:"POST",body:JSON.stringify(payload)});
+ toast(`🎟️ ${d.entry.token} · ${d.entry.language_name} · ${d.entry.urgency} · ETA ${d.entry.eta_min} min`);load()}
+ catch(e){const q=offlineQueue();q.push({...payload,queued_offline_at:Date.now()});setOffline(q);
+  toast("Offline — request saved on this device, will sync automatically")}};
+setOffline(offlineQueue());syncOffline();
+document.querySelectorAll(".preset").forEach(b=>b.onclick=()=>{$("name").value=b.dataset.name;$("text").value=b.dataset.text;$("sendBtn").click()});
+$("demoBtn").onclick=async()=>{await api("/api/demo",{method:"POST",body:"{}"});toast("Demo patients loaded");load()};
+$("simBtn").onclick=async()=>{const d=await api("/api/simulate",{method:"POST",body:"{}"});toast(`New arrival ${d.entry.token} ${d.entry.name}`);load()};
+$("autoBtn").onclick=e=>{if(auto){clearInterval(auto);auto=null;e.target.textContent="⏵ Live simulation";e.target.setAttribute("aria-pressed","false")}
+ else{auto=setInterval(()=>$("simBtn").click(),6000);e.target.textContent="⏸ Stop simulation";e.target.setAttribute("aria-pressed","true");toast("Live simulation on — new patient every 6 sec")}};
+$("micBtn").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("voiceNote").textContent="Browser speech recognition unavailable here — type instead, or add SARVAM_API_KEY for Saaras voice upload.";return}
+ const r=new SR();r.lang=$("lang").value||"kn-IN";r.interimResults=false;
+ $("micBtn").classList.add("rec");$("micBtn").textContent="🔴 Listening… speak now";
+ r.onresult=e=>{$("text").value=e.results[0][0].transcript;$("sendBtn").click()};
+ r.onend=r.onerror=()=>{$("micBtn").classList.remove("rec");$("micBtn").textContent="🎤 Tap & speak"};r.start()};
+load();setInterval(load,8000);
+</script></body></html>
